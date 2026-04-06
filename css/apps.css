@@ -1,0 +1,496 @@
+/* --- CONFIGURAÇÕES DE BASE --- */
+:root {
+    /* Cores Primárias */
+    --blue-tech: #3498db;
+    --blue-hover: #5dade2;
+    --purple-tech: #9b59b6;
+    --purple-hover: #af7ac5;
+    --bg-dark: #0a0a0a;
+    --bg-card: #161616;
+    --bg-light: #1f1f1f;
+    
+    /* Cores de Texto */
+    --text-main: #ffffff;
+    --border-card: rgba(255, 255, 255, 0.08);
+    --text-dim: #a0a0a0;
+    --text-light: #d0d0d0;
+    
+    /* Tipografia */
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+    
+    /* Transições */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-slow: 0.6s ease;
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    
+    /* Cores extras */
+    --verde: #27AE60;
+    --verde-hover: #2ecc71;
+}
+
+/* --- BOTÃO CONTATO --- */
+.btn-contato {
+    background: var(--verde);
+    color: #fff !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 24px !important;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.9rem;
+    transition: background-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                box-shadow 0.8s ease-in-out;
+    line-height: 1;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(39, 174, 96, 0.15);
+}
+
+.btn-contato:hover {
+    background: var(--verde-hover);
+    box-shadow: 0 12px 28px rgba(39, 174, 96, 0.25);
+}
+
+.btn-contato:active {
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.18);
+}
+
+.btn-contato i, .btn-contato svg {
+    color: #fff !important;
+}
+
+@media (min-width: 969px) {
+    .menu-desktop a:not(.btn-contato) svg, 
+    .menu-desktop a:not(.btn-contato) i { 
+        display: none; 
+    }
+}
+
+@media (max-width: 968px) {
+    .btn-contato i,
+    .btn-contato svg {
+        display: none;
+    }
+}
+
+/* --- LOADING SCREEN --- */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+.loading-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(52, 152, 219, 0.2);
+    border-top: 4px solid var(--blue-tech);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* --- FADE IN PARA CONTEÚDO --- */
+main, header, footer {
+    opacity: 0;
+    animation: fadeIn 0.8s ease 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CONTAINER DA PÁGINA --- */
+.labs-container {
+    padding-top: 160px;
+    padding-bottom: 100px;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue-tech);
+    outline-offset: 2px;
+}
+
+.labs-page-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.labs-page-header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin: 20px 0;
+    font-weight: var(--font-weight-black);
+    letter-spacing: -1.5px;
+    color: var(--text-main);
+}
+
+.labs-page-header p {
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-weight: var(--font-weight-regular);
+}
+
+/* --- GRID DE APPS (MARKETPLACE) --- */
+.apps-marketplace {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* --- APP CARD STYLE --- */
+.app-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-xl);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.app-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(52, 152, 219, 0.4);
+    box-shadow: var(--shadow-lg);
+    background: var(--bg-light);
+}
+
+/* Header do Card (Ícone e Versão) */
+.app-card-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.app-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-base);
+}
+
+.app-icon i {
+    width: 30px;
+    height: 30px;
+}
+
+.app-icon.blue { 
+    background: rgba(52, 152, 219, 0.15); 
+    color: var(--blue-tech);
+}
+
+.app-icon.purple { 
+    background: rgba(155, 89, 182, 0.15); 
+    color: var(--purple-tech);
+}
+
+.app-icon:hover {
+    transform: scale(1.1);
+    background: rgba(52, 152, 219, 0.25);
+}
+
+.app-meta h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-top: 5px;
+    font-weight: var(--font-weight-bold);
+}
+
+.app-version {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-black);
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Descrição e Tags */
+.app-description {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+    font-weight: var(--font-weight-regular);
+}
+
+.app-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.app-tags span {
+    font-size: 0.7rem;
+    background: #000;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    color: #888;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-fast);
+}
+
+.app-tags span:hover {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--blue-tech);
+    border-color: var(--blue-tech);
+}
+
+/* Botões de Ação */
+.app-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-view {
+    flex-grow: 1;
+    text-align: center;
+    background: #222;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-base);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-view:hover:not(.disabled) {
+    background: #2a2a2a;
+    border-color: #555;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-view:focus-visible:not(.disabled) {
+    outline-offset: 2px;
+}
+
+.btn-view.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-quick-dl {
+    width: 48px;
+    height: 48px;
+    background: var(--blue-tech);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-quick-dl:hover:not(.disabled) {
+    transform: scale(1.1) translateY(-2px);
+    background: var(--blue-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-quick-dl:focus-visible:not(.disabled) {
+    outline-offset: 2px;
+}
+
+.btn-quick-dl.disabled {
+    background: #222;
+    color: #444;
+    cursor: not-allowed;
+}
+
+/* CARD ADD NEW */
+.app-card.add-new {
+    border: 2px dashed #333;
+    background: transparent;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #555;
+    cursor: default;
+    transition: all var(--transition-base);
+}
+
+.app-card.add-new i {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+    color: #555;
+    transition: all var(--transition-base);
+}
+
+.app-card.add-new:hover {
+    border-color: rgba(52, 152, 219, 0.3);
+    background: rgba(52, 152, 219, 0.05);
+    transform: none;
+    box-shadow: none;
+    color: var(--blue-tech);
+}
+
+.app-card.add-new:hover i {
+    color: var(--blue-tech);
+}
+
+/* --- ANIMAÇÕES DE ENTRADA --- */
+.hidden-off {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all var(--transition-slow);
+}
+
+.show-off {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { 
+    transition-delay: 0.1s;
+}
+
+.delay-2 { 
+    transition-delay: 0.2s;
+}
+
+.delay-3 {
+    transition-delay: 0.3s;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .labs-container { 
+        padding-top: 140px;
+        padding-bottom: 80px;
+    }
+    
+    .labs-page-header h1 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+    
+    .apps-marketplace { 
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+    
+    .app-card { 
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .labs-container { 
+        padding-top: 120px;
+    }
+    
+    .apps-marketplace { 
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .app-card { 
+        padding: 20px;
+    }
+    
+    .app-card-header {
+        margin-bottom: 20px;
+    }
+    
+    .app-actions {
+        flex-wrap: wrap;
+    }
+    
+    .btn-view {
+        min-width: 100%;
+    }
+}
+
